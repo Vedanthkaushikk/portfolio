@@ -127,3 +127,36 @@ h2 + .button { margin-top: 40px; }
 .button.outline:hover { color: var(--accent); }
 
 footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+/* Animations: only for people who haven't turned motion off */
+@media (prefers-reduced-motion: no-preference) {
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 24px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  @keyframes breathe {
+    from { scale: 1; opacity: 0.5; }
+    to   { scale: 1.12; opacity: 1; }
+  }
+
+  /* Hero text appears one line after another */
+  .hero > * { animation: rise 0.9s ease-out both; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero .links { animation-delay: 0.3s; }
+
+  /* Faint circles slowly grow and shrink */
+  .hero::after { animation: breathe 6s ease-in-out infinite alternate; }
+
+  /* Sections fade in as you scroll */
+  @supports (animation-timeline: view()) {
+    section:not(.hero) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  .button { transition: translate 0.3s, background 0.3s, color 0.3s; }
+  .button:hover { translate: 0 -3px; }
+}
